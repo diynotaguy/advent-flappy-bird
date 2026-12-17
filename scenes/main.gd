@@ -18,7 +18,6 @@ var icicle_list = []
 #all the icicles that currently exist, oldest first
 
 var score : int = 0
-var high_score : int = 0
 var game_over : bool = false
 var can_restart : bool = false
 
@@ -62,11 +61,7 @@ func _on_scored():
 
 func _on_death() -> void:
 	game_over = true
-	if high_score < score:
-		high_score = score
-		message_label.text = "You died :/\njump to play again\nNew high score: " + str(high_score) + "!!"
-	else:
-		message_label.text = "You died :/\njump to play again\nHigh score: " + str(high_score)
+	message_label.text = "You died :/\njump to play again"
 	message_label.show()
 	await get_tree().create_timer(0.5).timeout
 	can_restart = true
