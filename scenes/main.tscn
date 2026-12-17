@@ -1,34 +1,34 @@
 [gd_scene format=4 uid="uid://c2wlw0gk3qoes"]
 
-[ext_resource type="Texture2D" uid="uid://b5h8bahwrjfph" path="res://icon.svg" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://b23phhqhoxf22" path="res://scenes/main.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://b5h8bahwrjfph" path="res://assets/icon.svg" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://bufsqdrqnux6o" path="res://scenes/player.tscn" id="2_sugp2"]
+[ext_resource type="Texture2D" uid="uid://dmq4ahbrw7vxu" path="res://assets/Snowy ground.png" id="3_tbgi4"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oxpsm"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_60swb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jyhfs"]
-texture = ExtResource("1_0wfyh")
+texture = ExtResource("2_jyhfs")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tefeu"]
+texture = ExtResource("3_tbgi4")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_tt62d"]
 tile_size = Vector2i(64, 64)
 sources/2 = SubResource("TileSetAtlasSource_jyhfs")
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oxpsm"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_60swb"]
+sources/3 = SubResource("TileSetAtlasSource_tefeu")
 
 [node name="Node2D" type="Node2D" unique_id=1393888649]
-
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1593361057]
-repeat_size = Vector2(1152, 0)
-repeat_times = 3
-
-[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=1132522755]
-position = Vector2(44, 0)
-tile_map_data = PackedByteArray("AAD8//v/AgAAAAEAAAD9//v/AgAAAAEAAAD+//v/AgAAAAEAAAD///v/AgAAAAEAAAAAAPv/AgAAAAEAAAABAPv/AgAAAAEAAAACAPv/AgAAAAEAAAADAPv/AgAAAAEAAAAEAPv/AgAAAAEAAAAFAPv/AgAAAAEAAAAGAPv/AgAAAAEAAAAHAPv/AgAAAAEAAAAIAPv/AgAAAAEAAAAJAPv/AgAAAAEAAAAKAPv/AgAAAAEAAAALAPv/AgAAAAEAAAAMAPv/AgAAAAEAAAD7//v/AgAAAAEAAAD7/wQAAgAAAAEAAAD8/wQAAgAAAAEAAAD9/wQAAgAAAAEAAAD+/wQAAgAAAAEAAAD//wQAAgAAAAEAAAAAAAQAAgAAAAEAAAABAAQAAgAAAAEAAAACAAQAAgAAAAEAAAADAAQAAgAAAAEAAAAEAAQAAgAAAAEAAAAFAAQAAgAAAAEAAAAGAAQAAgAAAAEAAAAHAAQAAgAAAAEAAAAIAAQAAgAAAAEAAAAJAAQAAgAAAAEAAAAKAAQAAgAAAAEAAAALAAQAAgAAAAEAAAAMAAQAAgAAAAEAAAA=")
-tile_set = SubResource("TileSet_tt62d")
+script = ExtResource("1_sugp2")
 
 [node name="Player" parent="." unique_id=967462559 instance=ExtResource("2_sugp2")]
 
@@ -42,3 +42,36 @@ shape = SubResource("WorldBoundaryShape2D_oxpsm")
 [node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=1683528556]
 position = Vector2(0, 256)
 shape = SubResource("WorldBoundaryShape2D_60swb")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1593361057]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=1132522755]
+z_index = 5
+position = Vector2(44, 0)
+tile_map_data = PackedByteArray("AAD8//v/AwAAAAAAADD9//v/AwAAAAAAADD+//v/AwAAAAAAADD///v/AwAAAAAAADAAAPv/AwAAAAAAADABAPv/AwAAAAAAACACAPv/AwAAAAAAACADAPv/AwAAAAAAADAEAPv/AwAAAAAAADAFAPv/AwAAAAAAADAGAPv/AwAAAAAAACAHAPv/AwAAAAAAACAIAPv/AwAAAAAAADAJAPv/AwAAAAAAACAKAPv/AwAAAAAAADALAPv/AwAAAAAAADD7//v/AwAAAAAAACD7/wQAAwAAAAAAAAD8/wQAAwAAAAAAABD9/wQAAwAAAAAAABD+/wQAAwAAAAAAAAD//wQAAwAAAAAAAAAAAAQAAwAAAAAAAAABAAQAAwAAAAAAABACAAQAAwAAAAAAABADAAQAAwAAAAAAABAEAAQAAwAAAAAAAAAFAAQAAwAAAAAAABAGAAQAAwAAAAAAAAAHAAQAAwAAAAAAAAAIAAQAAwAAAAAAABAJAAQAAwAAAAAAAAAKAAQAAwAAAAAAAAALAAQAAwAAAAAAABAMAAQAAwAAAAAAABAMAPv/AwAAAAAAADA=")
+tile_set = SubResource("TileSet_tt62d")
+
+[node name="User_interface" type="CanvasLayer" parent="." unique_id=364724755]
+
+[node name="Score_label" type="Label" parent="User_interface" unique_id=1958857466]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="Message_label" type="Label" parent="User_interface" unique_id=1562902829]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Use space, LMB or up arrow to jump!"
+horizontal_alignment = 1
+vertical_alignment = 1

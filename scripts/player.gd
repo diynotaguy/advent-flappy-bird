@@ -2,8 +2,8 @@ extends CharacterBody2D
 
 signal died
 
-const SPEED : float = 250
-const FLAP_STRENGTH : float = -500
+var SPEED : float = 300
+const FLAP_STRENGTH : float = -600
 const GRAVITY : float = 1500
 
 var started : bool = false
@@ -12,6 +12,7 @@ var alive : bool = true
 @onready var sprite : Node = $Sprite2D
 
 func _physics_process(delta: float) -> void:
+	SPEED += 0.5
 	if not alive:
 		return
 

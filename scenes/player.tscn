@@ -1,20 +1,22 @@
 [gd_scene format=3 uid="uid://bufsqdrqnux6o"]
 
-[ext_resource type="Texture2D" uid="uid://b5h8bahwrjfph" path="res://icon.svg" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://kjp6xu8l1rpt" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://cpvmj36tkhon8" path="res://assets/godot_icon.png" id="2_g2els"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_tt62d"]
-radius = 42.579338
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kdpey"]
+radius = 22.0
+height = 46.0
 
 [node name="Player" type="CharacterBody2D" unique_id=967462559]
 motion_mode = 1
 script = ExtResource("1_g2els")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=616996107]
-texture = ExtResource("1_3vyb7")
+texture = ExtResource("2_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1962234726]
-shape = SubResource("CircleShape2D_tt62d")
+position = Vector2(0, -2)
+shape = SubResource("CapsuleShape2D_kdpey")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=977856051]
 offset = Vector2(300, 0)

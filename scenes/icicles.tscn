@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://20vkwwb30xfh"]
+
+[ext_resource type="Script" uid="uid://c06rf6oegsg1t" path="res://scenes/icicles.gd" id="1_nj241"]
+[ext_resource type="Texture2D" uid="uid://bg3fmbpn005tf" path="res://assets/Candy cane.png" id="2_nj241"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tt62d"]
+size = Vector2(64, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oxpsm"]
+size = Vector2(10, 200)
+
+[node name="Icicles" type="Node2D" unique_id=874119793]
+script = ExtResource("1_nj241")
+
+[node name="Top_icicle" type="StaticBody2D" parent="." unique_id=784346161]
+position = Vector2(0, -310)
+
+[node name="Sprite2D" type="Sprite2D" parent="Top_icicle" unique_id=371708380]
+scale = Vector2(1, -1)
+texture = ExtResource("2_nj241")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Top_icicle" unique_id=395314956]
+shape = SubResource("RectangleShape2D_tt62d")
+
+[node name="Bottom_icicle" type="StaticBody2D" parent="." unique_id=1440765791]
+position = Vector2(0, 310)
+
+[node name="Sprite2D" type="Sprite2D" parent="Bottom_icicle" unique_id=71993812]
+scale = Vector2(1, -1)
+texture = ExtResource("2_nj241")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom_icicle" unique_id=10840373]
+shape = SubResource("RectangleShape2D_tt62d")
+
+[node name="Score_zone" type="Area2D" parent="." unique_id=1849472284]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Score_zone" unique_id=261814531]
+shape = SubResource("RectangleShape2D_oxpsm")
+
+[connection signal="body_entered" from="Score_zone" to="." method="_on_score_zone_body_entered"]
